@@ -1,0 +1,34 @@
+{
+  "network": "stellar:testnet",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "horizonUrl": "https://horizon-testnet.stellar.org",
+  "sorobanRpcUrl": "https://soroban-testnet.stellar.org",
+  "deployedAt": "2026-12-16T12:52:58.774Z",
+  "accounts": {
+    "issuer": "GAKU54ZCFN47LPXLPP3GJQC3ECG3CKTYNZ5XBRMT4GZWZPHEIZFN3A7R",
+    "merchant": "GCHTFUIKJJW7W7WZOQ4FNXZR36LUSUWHMO7WMNOTGH2XEAMCHL35IXJ7",
+    "agentPayer": "GBRKC4V7RMYVDAAOJGRG6ZKFNMZYMCGESGQ5TITZSYSAKH5IWIVJL4BB",
+    "facilitator": "GBRDAHILOOMYRZZZVXGTCHASMIENZKAYIMKWYACBJLALV53A65Y7RZQH"
+  },
+  "assets": {
+    "orbitCode": "ORBIT",
+    "orbitIssuer": "GAKU54ZCFN47LPXLPP3GJQC3ECG3CKTYNZ5XBRMT4GZWZPHEIZFN3A7R",
+    "decimals": 7
+  },
+  "contracts": {
+    "orbitSacId": "CAXZSV2I4W5BTJHWETA3WFR5UMLGNHFJK7C2HDBPBRURHLY6HX57NSII",
+    "nativeXlmSacId": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC"
+  },
+  "transactions": {
+    "trustlineTxHash": "2033570a79f5d7a458777148e49351fbd06f68714e44a1d3e6d62e93a4f1832b",
+    "sacDeployTxHash": "df1458c4f09117864660eb1d7b6cbde4fc2470bb22a0f262e2a263d19393d022",
+    "sacDeployLedger": 6280385
+  },
+  "explorer": {
+    "orbitSacUrl": "https://stellar.expert/explorer/testnet/contract/CAXZSV2I4W5BTJHWETA3WFR5UMLGNHFJK7C2HDBPBRURHLY6HX57NSII",
+    "nativeXlmSacUrl": "https://stellar.expert/explorer/testnet/contract/CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+    "sacDeployTxUrl": "https://stellar.expert/explorer/testnet/tx/df1458c4f09117864660eb1d7b6cbde4fc2470bb22a0f262e2a263d19393d022",
+    "merchantUrl": "https://stellar.expert/explorer/testnet/account/GCHTFUIKJJW7W7WZOQ4FNXZR36LUSUWHMO7WMNOTGH2XEAMCHL35IXJ7",
+    "agentPayerUrl": "https://stellar.expert/explorer/testnet/account/GBRKC4V7RMYVDAAOJGRG6ZKFNMZYMCGESGQ5TITZSYSAKH5IWIVJL4BB"
+  }
+}
