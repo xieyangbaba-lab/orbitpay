@@ -1,0 +1,6 @@
+node_modules/
+.env
+.testnet-keys.json
+video-build/
+demo/
+*.log
