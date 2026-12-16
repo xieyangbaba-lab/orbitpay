@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OrbitPay — Dual-Protocol (MPP + x402) Stellar Agent Gateway</title>
+<style>
+  :root {
+    --bg: #070b12;
+    --panel: #0d1523;
+    --panel-2: #121c2e;
+    --border: rgba(148, 163, 184, 0.18);
+    --text: #e2e8f0;
+    --muted: #94a3b8;
+    --cyan: #38bdf8;
+    --green: #34d399;
+    --amber: #fbbf24;
+    --purple: #a78bfa;
+    --red: #f87171;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(circle at 80% 0%, rgba(56, 189, 248, 0.10), transparent 40%),
+                radial-gradient(circle at 10% 90%, rgba(52, 211, 153, 0.08), transparent 40%),
+                var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.5;
+    padding: 28px 20px 64px;
+  }
+  .container { max-width: 1120px; margin: 0 auto; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px;
+    border-bottom: 1px solid var(--border); padding-bottom: 20px; margin-bottom: 24px;
+  }
+  .eyebrow {
+    font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cyan); font-weight: 700;
+  }
+  h1 { font-size: 32px; font-weight: 700; color: #f8fafc; margin: 4px 0 6px; }
+  .lead { color: var(--muted); font-size: 15px; max-width: 680px; }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill {
+    font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 999px;
+    border: 1px solid rgba(56, 189, 248, 0.35); background: rgba(56, 189, 248, 0.12); color: #bae6fd;
+  }
+  .pill.green { border-color: rgba(52, 211, 153, 0.4); background: rgba(52, 211, 153, 0.12); color: #a7f3d0; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 18px; margin-bottom: 20px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px;
+  }
+  .card h2 {
+    font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--cyan); margin-bottom: 12px;
+  }
+  .card h2.green { color: var(--green); }
+  .card h2.amber { color: var(--amber); }
+  .stat-val { font-size: 24px; font-weight: 700; font-family: 'Cascadia Code', Consolas, monospace; color: #f8fafc; }
+  .stat-lbl { font-size: 12px; color: var(--muted); text-transform: uppercase; margin-top: 4px; }
+  .mono {
+    font-family: 'Cascadia Code', Consolas, monospace; font-size: 12.5px; word-break: break-all;
+    background: #060a10; border: 1px solid #1e293b; border-radius: 8px; padding: 10px 12px; color: #cbd5e1;
+  }
+  .kv { display: grid; grid-template-columns: 145px 1fr; gap: 8px 12px; font-size: 13.5px; margin-bottom: 10px; }
+  .kv .k { color: var(--muted); font-weight: 600; }
+  .kv .v { font-family: 'Cascadia Code', Consolas, monospace; word-break: break-all; color: #e2e8f0; }
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px; padding: 8px 14px; border-radius: 8px;
+    border: 1px solid rgba(56, 189, 248, 0.45); background: rgba(56, 189, 248, 0.16);
+    color: #e0f2fe; font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .btn:hover { background: rgba(56, 189, 248, 0.25); }
+  .btn.green { border-color: rgba(52, 211, 153, 0.45); background: rgba(52, 211, 153, 0.16); color: #d1fae5; }
+  .row-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; align-items: center; }
+  .verify-out {
+    margin-top: 10px; font-family: 'Cascadia Code', Consolas, monospace; font-size: 12px;
+    background: #060a10; border: 1px solid #1e293b; border-radius: 8px; padding: 10px; color: #cbd5e1; white-space: pre-wrap;
+  }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; }
+  .badge.mpp { background: rgba(56, 189, 248, 0.18); color: #7dd3fc; }
+  .badge.x402 { background: rgba(167, 139, 250, 0.2); color: #ddd6fe; }
+  .badge.ok { background: rgba(52, 211, 153, 0.18); color: #6ee7b7; }
+  input, select {
+    background: #060a10; border: 1px solid #334155; color: #f8fafc; border-radius: 8px;
+    padding: 9px 12px; font-size: 13px; font-family: 'Cascadia Code', Consolas, monospace; width: 100%;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; margin-bottom: 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  th { color: var(--muted); font-size: 12px; text-transform: uppercase; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <div class="eyebrow">Stellar Hacks: Full Orbit · Machine Payments Gateway</div>
+      <h1>OrbitPay Live Testnet Explorer</h1>
+      <p class="lead">
+        Dual-protocol AI agent payment gateway uniting Stellar's <strong>MPP (<code>@stellar/mpp</code>)</strong> and
+        <strong>x402 (<code>@x402/stellar</code> + self-hosted fee-sponsoring facilitator)</strong> over deployed Soroban SAC contracts.
+      </p>
+    </div>
+    <div class="pill-row">
+      <span class="pill">Network: stellar:testnet</span>
+      <span class="pill green" id="health-pill">Horizon Live Verifier Ready</span>
+    </div>
+  </header>
+
+  <section class="grid-4" id="summary-cards">
+    <div class="card"><div class="stat-val" id="stat-asset">ORBIT</div><div class="stat-lbl">Deployed Soroban SAC Token</div></div>
+    <div class="card"><div class="stat-val" id="stat-ledger">—</div><div class="stat-lbl">SAC Deploy Ledger</div></div>
+    <div class="card"><div class="stat-val" id="stat-protocols">MPP + x402</div><div class="stat-lbl">Supported 402 Standards</div></div>
+    <div class="card"><div class="stat-val" id="stat-receipts">—</div><div class="stat-lbl">Settled Testnet Receipts</div></div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <h2>Deployed Soroban Contracts &amp; Accounts (Stellar Testnet)</h2>
+      <div id="deployment-box" class="mono">Loading deployment.testnet.json...</div>
+      <div class="row-actions">
+        <button class="btn green" id="verify-sac-btn" type="button">Verify SAC Deploy &amp; Merchant Live on Horizon</button>
+      </div>
+      <div id="sac-verify-out" class="verify-out" style="display:none;"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="amber">Protocol Architecture: MPP vs x402 on Stellar</h2>
+      <table>
+        <thead>
+          <tr><th>Dimension</th><th>MPP (<code>@stellar/mpp</code>)</th><th>x402 (<code>@x402/stellar</code>)</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>HTTP Challenge</td><td><code>WWW-Authenticate: Payment</code></td><td><code>PAYMENT-REQUIRED</code> (Base64 JSON)</td></tr>
+          <tr><td>Receipt Header</td><td><code>Payment-Receipt</code></td><td><code>PAYMENT-RESPONSE</code></td></tr>
+          <tr><td>Settlement Mode</td><td>Direct pull-mode SAC <code>transfer</code></td><td>Self-hosted Facilitator + fee sponsorship</td></tr>
+          <tr><td>Agent Spend Guard</td><td>Challenge expiry + HMAC binding</td><td><code>SpendControls</code> (per-tx asset cap)</td></tr>
+          <tr><td>Live Endpoint</td><td><code>/api/mpp/account/:address</code></td><td><code>/api/x402/tx/:hash</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" style="margin-bottom: 20px;">
+    <h2 class="green">Settled Testnet Receipts (Click Verify to Query Live Stellar Testnet)</h2>
+    <div id="receipts-list">Loading sample-receipts.json...</div>
+  </section>
+
+  <section class="grid-2">
+    <div class="card">
+      <h2>Live Stellar Testnet Forensic Inspector (Public Horizon Query)</h2>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
+        Inspect any Stellar Testnet G-address or 64-char transaction hash directly in your browser (same audit schema behind our paid MPP/x402 endpoints).
+      </p>
+      <div class="form-row">
+        <input id="inspect-input" type="text" placeholder="Enter G... address or 64-hex tx hash" />
+        <button class="btn" id="inspect-btn" type="button">Inspect Live</button>
+      </div>
+      <div class="row-actions" style="margin-top:0; margin-bottom:10px;">
+        <button class="btn" id="fill-merchant-btn" type="button">Use Merchant G...</button>
+        <button class="btn" id="fill-sac-tx-btn" type="button">Use SAC Deploy Tx</button>
+      </div>
+      <div id="inspect-out" class="verify-out">Ready. Click a preset or paste any Stellar Testnet address/hash.</div>
+    </div>
+
+    <div class="card">
+      <h2>Agent Micropayment Budget Calculator (Charge vs Channel)</h2>
+      <div class="kv">
+        <div class="k">Calls / Day</div>
+        <div><input id="calc-calls" type="number" value="500" min="1" /></div>
+        <div class="k">Price / Call (ORBIT)</div>
+        <div><input id="calc-price" type="number" value="0.01" step="0.001" min="0" /></div>
+        <div class="k">Inclusion Fee (stroops)</div>
+        <div><input id="calc-fee" type="number" value="100" min="100" /></div>
+      </div>
+      <div id="calc-out" class="verify-out"></div>
+    </div>
+  </section>
+</div>
+
+<script>
+const HORIZON_TESTNET = "https://horizon-testnet.stellar.org";
+let DEPLOYMENT = null;
+
+async function verifyTxOnHorizon(hash, outEl) {
+  outEl.style.display = "block";
+  outEl.textContent = `Querying ${HORIZON_TESTNET}/transactions/${hash} ...`;
+  try {
+    const res = await fetch(`${HORIZON_TESTNET}/transactions/${hash}`);
+    if (!res.ok) throw new Error(`Horizon HTTP ${res.status}`);
+    const tx = await res.json();
+    const opsRes = await fetch(`${HORIZON_TESTNET}/transactions/${hash}/operations?limit=10`);
+    const opsJson = await opsRes.json();
+    const ops = (opsJson._embedded?.records || []).map((o) => `${o.type}${o.function ? "(" + o.function + ")" : ""}`);
+    outEl.textContent = JSON.stringify({
+      verifiedLive: true,
+      hash: tx.hash,
+      successful: tx.successful,
+      ledger: tx.ledger_attr,
+      createdAt: tx.created_at,
+      sourceAccount: tx.source_account,
+      feeChargedStroops: Number(tx.fee_charged),
+      operations: ops
+    }, null, 2);
+  } catch (err) {
+    outEl.textContent = `Verification error: ${err.message}`;
+  }
+}
+
+async function runLiveInspect(value, outEl) {
+  const target = (value || "").trim();
+  if (!target) return;
+  outEl.textContent = `Fetching ${target} from Horizon Testnet...`;
+  try {
+    if (/^[a-f0-9]{64}$/i.test(target)) {
+      await verifyTxOnHorizon(target, outEl);
+      return;
+    }
+    if (/^G[A-Z2-7]{55}$/.test(target)) {
+      const res = await fetch(`${HORIZON_TESTNET}/accounts/${target}`);
+      if (!res.ok) throw new Error(`Horizon HTTP ${res.status}`);
+      const acc = await res.json();
+      outEl.textContent = JSON.stringify({
+        verifiedLive: true,
+        address: acc.id,
+        sequence: acc.sequence,
+        subentryCount: acc.subentry_count,
+        balances: acc.balances.map((b) => ({
+          asset: b.asset_type === "native" ? "XLM" : `${b.asset_code}:${b.asset_issuer}`,
+          balance: b.balance
+        })),
+        signers: acc.signers.map((s) => ({ key: s.key, weight: s.weight }))
+      }, null, 2);
+      return;
+    }
+    outEl.textContent = "Input must be a Stellar G-account (56 chars) or 64-hex transaction hash.";
+  } catch (err) {
+    outEl.textContent = `Inspect error: ${err.message}`;
+  }
+}
+
+function updateCalc() {
+  const calls = Math.max(1, Number(document.getElementById("calc-calls").value) || 1);
+  const price = Math.max(0, Number(document.getElementById("calc-price").value) || 0);
+  const feeStroops = Math.max(100, Number(document.getElementById("calc-fee").value) || 100);
+  const feeXlm = feeStroops / 1e7;
+  const dailySpend = (calls * price).toFixed(4);
+  const chargeFeeXlm = (calls * feeXlm).toFixed(7);
+  const channelTxs = Math.max(1, Math.ceil(calls / 25));
+  const channelFeeXlm = (channelTxs * feeXlm).toFixed(7);
+  document.getElementById("calc-out").textContent =
+`Daily asset spend:    ${dailySpend} ORBIT (${(dailySpend * 30).toFixed(2)} / month)
+Per-request Charge:   ${calls} txs/day · ${chargeFeeXlm} XLM network fee
+25x Batched Channel:  ${channelTxs} txs/day · ${channelFeeXlm} XLM fee (96% fee reduction)`;
+}
+
+async function boot() {
+  updateCalc();
+  ["calc-calls", "calc-price", "calc-fee"].forEach((id) =>
+    document.getElementById(id).addEventListener("input", updateCalc)
+  );
+
+  try {
+    const depRes = await fetch("./deployment.testnet.json");
+    DEPLOYMENT = await depRes.json();
+    document.getElementById("stat-ledger").textContent = DEPLOYMENT.transactions.sacDeployLedger || "Live";
+    document.getElementById("inspect-input").value = DEPLOYMENT.accounts.merchant;
+    document.getElementById("deployment-box").innerHTML = `
+<div class="kv">
+  <div class="k">ORBIT SAC (C...)</div>
+  <div class="v"><a target="_blank" rel="noreferrer" href="${DEPLOYMENT.explorer.orbitSacUrl}">${DEPLOYMENT.contracts.orbitSacId}</a></div>
+  <div class="k">Native XLM SAC</div>
+  <div class="v"><a target="_blank" rel="noreferrer" href="${DEPLOYMENT.explorer.nativeXlmSacUrl}">${DEPLOYMENT.contracts.nativeXlmSacId}</a></div>
+  <div class="k">SAC Deploy Tx</div>
+  <div class="v"><a target="_blank" rel="noreferrer" href="${DEPLOYMENT.explorer.sacDeployTxUrl}">${DEPLOYMENT.transactions.sacDeployTxHash}</a></div>
+  <div class="k">Merchant (G...)</div>
+  <div class="v"><a target="_blank" rel="noreferrer" href="${DEPLOYMENT.explorer.merchantUrl}">${DEPLOYMENT.accounts.merchant}</a></div>
+  <div class="k">Agent Payer</div>
+  <div class="v"><a target="_blank" rel="noreferrer" href="${DEPLOYMENT.explorer.agentPayerUrl}">${DEPLOYMENT.accounts.agentPayer}</a></div>
+  <div class="k">Facilitator</div>
+  <div class="v">${DEPLOYMENT.accounts.facilitator}</div>
+</div>`;
+  } catch (err) {
+    document.getElementById("deployment-box").textContent = `Could not load deployment.testnet.json: ${err.message}`;
+  }
+
+  try {
+    const recRes = await fetch("./sample-receipts.json");
+    const receipts = await recRes.json();
+    document.getElementById("stat-receipts").textContent = String(receipts.length);
+    const wrap = document.getElementById("receipts-list");
+    wrap.innerHTML = "";
+    receipts.forEach((r, idx) => {
+      const card = document.createElement("div");
+      card.style.cssText = "border:1px solid var(--border); border-radius:10px; padding:14px; margin-bottom:12px; background:var(--panel-2);";
+      const isMpp = r.protocol.startsWith("MPP");
+      card.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:10px;">
+          <div>
+            <span class="badge ${isMpp ? "mpp" : "x402"}">${r.protocol}</span>
+            <span class="badge ok">Settled · ${r.amountDisplay}</span>
+            <span style="font-size:12px; color:var(--muted); margin-left:6px;">${r.latencyMs}ms</span>
+          </div>
+          <a target="_blank" rel="noreferrer" href="${r.explorerUrl}">View on Stellar Expert ↗</a>
+        </div>
+        <div class="kv">
+          <div class="k">Endpoint</div><div class="v">${r.endpoint}</div>
+          <div class="k">Tx Hash</div><div class="v">${r.transactionHash}</div>
+          <div class="k">Fee Sponsor</div><div class="v">${r.feeSponsor || "None (Direct Agent Pull-Mode)"}</div>
+        </div>
+        <div class="row-actions">
+          <button class="btn green" type="button" data-hash="${r.transactionHash}">Verify Live on Horizon Testnet</button>
+        </div>
+        <div class="verify-out" id="rec-verify-${idx}" style="display:none;"></div>
+      `;
+      card.querySelector("button").addEventListener("click", () => {
+        verifyTxOnHorizon(r.transactionHash, document.getElementById(`rec-verify-${idx}`));
+      });
+      wrap.appendChild(card);
+    });
+  } catch (err) {
+    document.getElementById("receipts-list").textContent = `Could not load sample-receipts.json: ${err.message}`;
+  }
+
+  document.getElementById("verify-sac-btn").addEventListener("click", () => {
+    if (DEPLOYMENT?.transactions?.sacDeployTxHash) {
+      verifyTxOnHorizon(DEPLOYMENT.transactions.sacDeployTxHash, document.getElementById("sac-verify-out"));
+    }
+  });
+  document.getElementById("inspect-btn").addEventListener("click", () => {
+    runLiveInspect(document.getElementById("inspect-input").value, document.getElementById("inspect-out"));
+  });
+  document.getElementById("fill-merchant-btn").addEventListener("click", () => {
+    if (DEPLOYMENT?.accounts?.merchant) {
+      document.getElementById("inspect-input").value = DEPLOYMENT.accounts.merchant;
+      runLiveInspect(DEPLOYMENT.accounts.merchant, document.getElementById("inspect-out"));
+    }
+  });
+  document.getElementById("fill-sac-tx-btn").addEventListener("click", () => {
+    if (DEPLOYMENT?.transactions?.sacDeployTxHash) {
+      document.getElementById("inspect-input").value = DEPLOYMENT.transactions.sacDeployTxHash;
+      runLiveInspect(DEPLOYMENT.transactions.sacDeployTxHash, document.getElementById("inspect-out"));
+    }
+  });
+}
+
+boot();
+</script>
+</body>
+</html>
