@@ -1,0 +1,63 @@
+[
+  {
+    "protocol": "MPP (stellar/charge)",
+    "endpoint": "/api/mpp/account/GCHTFUIKJJW7W7WZOQ4FNXZR36LUSUWHMO7WMNOTGH2XEAMCHL35IXJ7",
+    "amountDisplay": "0.05 ORBIT",
+    "assetContractId": "CAXZSV2I4W5BTJHWETA3WFR5UMLGNHFJK7C2HDBPBRURHLY6HX57NSII",
+    "payer": "GBRKC4V7RMYVDAAOJGRG6ZKFNMZYMCGESGQ5TITZSYSAKH5IWIVJL4BB",
+    "recipient": "GCHTFUIKJJW7W7WZOQ4FNXZR36LUSUWHMO7WMNOTGH2XEAMCHL35IXJ7",
+    "feeSponsor": null,
+    "transactionHash": "8b7722fb30432ff2b5a1c87d2e4f50b61297685d119194c738b42a442c75e68b",
+    "explorerUrl": "https://stellar.expert/explorer/testnet/tx/8b7722fb30432ff2b5a1c87d2e4f50b61297685d119194c738b42a442c75e68b",
+    "latencyMs": 6546,
+    "lifecycleEvents": [
+      "challenge",
+      "signing",
+      "signed"
+    ],
+    "settledAt": "2026-12-16T13:00:32.507Z",
+    "responseSummary": {
+      "address": "GCHTFUIKJJW7W7WZOQ4FNXZR36LUSUWHMO7WMNOTGH2XEAMCHL35IXJ7",
+      "xlmBalance": 10000,
+      "balances": [
+        {
+          "asset": "ORBIT:GAKU54ZCFN47LPXLPP3GJQC3ECG3CKTYNZ5XBRMT4GZWZPHEIZFN3A7R",
+          "assetCode": "ORBIT",
+          "assetIssuer": "GAKU54ZCFN47LPXLPP3GJQC3ECG3CKTYNZ5XBRMT4GZWZPHEIZFN3A7R",
+          "balance": "10.1000000",
+          "limit": "922337203685.4775807"
+        },
+        {
+          "asset": "XLM",
+          "assetCode": "XLM",
+          "assetIssuer": null,
+          "balance": "10000.0000000",
+          "limit": null
+        }
+      ],
+      "riskFlags": [
+        "SINGLE_SIGNER_NO_MULTISIG"
+      ]
+    }
+  },
+  {
+    "protocol": "x402 (stellar:testnet/exact)",
+    "endpoint": "/api/x402/tx/df1458c4f09117864660eb1d7b6cbde4fc2470bb22a0f262e2a263d19393d022",
+    "amountDisplay": "0.01 ORBIT",
+    "assetContractId": "CAXZSV2I4W5BTJHWETA3WFR5UMLGNHFJK7C2HDBPBRURHLY6HX57NSII",
+    "payer": "GBRKC4V7RMYVDAAOJGRG6ZKFNMZYMCGESGQ5TITZSYSAKH5IWIVJL4BB",
+    "recipient": "GCHTFUIKJJW7W7WZOQ4FNXZR36LUSUWHMO7WMNOTGH2XEAMCHL35IXJ7",
+    "feeSponsor": "GBRDAHILOOMYRZZZVXGTCHASMIENZKAYIMKWYACBJLALV53A65Y7RZQH",
+    "transactionHash": "c7a2a050b6885b74d15f4117321ad8ad8d165970f06f0848c6d99e22cdf199d0",
+    "explorerUrl": "https://stellar.expert/explorer/testnet/tx/c7a2a050b6885b74d15f4117321ad8ad8d165970f06f0848c6d99e22cdf199d0",
+    "latencyMs": 20007,
+    "settledAt": "2026-12-16T13:00:53.788Z",
+    "responseSummary": {
+      "auditedTxHash": "df1458c4f09117864660eb1d7b6cbde4fc2470bb22a0f262e2a263d19393d022",
+      "ledger": 6280385,
+      "successful": true,
+      "feeChargedStroops": 211409,
+      "sorobanStatus": "SUCCESS"
+    }
+  }
+]
