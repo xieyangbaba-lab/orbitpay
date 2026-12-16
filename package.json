@@ -1,0 +1,33 @@
+{
+  "name": "orbitpay",
+  "version": "1.0.0",
+  "description": "Dual-protocol (MPP + x402) Stellar AI Agent Payment Gateway, Self-Hosted Facilitator, and Live Testnet Forensic Inspector built for Stellar Hacks: Full Orbit.",
+  "type": "module",
+  "main": "src/server.js",
+  "scripts": {
+    "setup:testnet": "node scripts/setup-testnet.mjs",
+    "start": "node src/server.js",
+    "demo:testnet": "node src/demo-agent.js",
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "stellar",
+    "soroban",
+    "x402",
+    "mpp",
+    "ai-agents",
+    "micropayments"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@stellar/mpp": "0.7.1",
+    "@stellar/stellar-sdk": "^15.1.0",
+    "@x402/core": "2.34.0",
+    "@x402/express": "2.34.0",
+    "@x402/fetch": "2.34.0",
+    "@x402/stellar": "2.34.0",
+    "express": "^5.3.0",
+    "mppx": "^0.6.31",
+    "viem": "~2.55.0"
+  }
+}
