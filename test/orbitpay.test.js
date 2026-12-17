@@ -34,6 +34,7 @@ test("HTTP server exposes discovery manifest, facilitator, and 402 challenges fo
     assert.equal(healthRes.status, 200);
     const health = await healthRes.json();
     assert.equal(health.ok, true);
+    assert.equal(health.service, "tollbooth-402");
     assert.equal(health.network, "stellar:testnet");
     assert.deepEqual(health.protocols, ["mpp/stellar-charge", "x402/stellar-exact"]);
 
