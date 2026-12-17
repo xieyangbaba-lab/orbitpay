@@ -92,7 +92,7 @@ export function createOrbitPayApp(options = {}) {
           extra: {
             name: deployment.assets.orbitCode,
             decimals: deployment.assets.decimals ?? 7,
-            sponsoredBy: "OrbitPay Self-Hosted Facilitator",
+            sponsoredBy: "Tollbooth 402 Self-Hosted Facilitator",
           },
         },
       },
@@ -118,7 +118,7 @@ export function createOrbitPayApp(options = {}) {
   app.get("/health", (_req, res) => {
     res.json({
       ok: true,
-      service: "orbitpay",
+      service: "tollbooth-402",
       network,
       orbitSacId,
       nativeXlmSacId: deployment.contracts.nativeXlmSacId,
@@ -127,7 +127,7 @@ export function createOrbitPayApp(options = {}) {
   });
 
   const buildManifest = () => ({
-    name: "OrbitPay",
+    name: "Tollbooth 402",
     tagline: "Dual-protocol (MPP + x402) Stellar AI Agent Payment Gateway & Testnet Inspector",
     network,
     contracts: deployment.contracts,
@@ -211,7 +211,7 @@ export function createOrbitPayApp(options = {}) {
     const result = await Mppx.toNodeListener(
       mppx.stellar.charge({
         amount: PRICING.mppAccountAudit,
-        description: `OrbitPay MPP Account Audit for ${req.params.address}`,
+        description: `Tollbooth 402 MPP Account Audit for ${req.params.address}`,
       })
     )(req, res);
 
@@ -233,7 +233,7 @@ export function createOrbitPayApp(options = {}) {
     const result = await Mppx.toNodeListener(
       mppx.stellar.charge({
         amount: PRICING.mppBudgetQuote,
-        description: "OrbitPay MPP Agent Micropayment Budget Quote",
+        description: "Tollbooth 402 MPP Agent Micropayment Budget Quote",
       })
     )(req, res);
 
@@ -258,7 +258,7 @@ if (isEntrypoint) {
   const port = Number(process.env.PORT || 3042);
   const { app, deployment } = createOrbitPayApp();
   app.listen(port, () => {
-    console.log(`OrbitPay listening on http://127.0.0.1:${port}`);
+    console.log(`Tollbooth 402 listening on http://127.0.0.1:${port}`);
     console.log(`  Network:      ${deployment.network}`);
     console.log(`  ORBIT SAC:    ${deployment.contracts.orbitSacId}`);
     console.log(`  Native SAC:   ${deployment.contracts.nativeXlmSacId}`);
