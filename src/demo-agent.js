@@ -35,8 +35,7 @@ async function runLiveDemo() {
   });
   const port = server.address().port;
   const baseUrl = `http://127.0.0.1:${port}`;
-  console.log(`
-[OrbitPay Demo Server] Started at ${baseUrl}`);
+  console.log(`\n[Tollbooth 402 Demo Server] Started at ${baseUrl}`);
 
   const receipts = [];
 
@@ -45,8 +44,7 @@ async function runLiveDemo() {
     // Flow 1: MPP (Machine Payments Protocol) Paid Account Forensic Audit
     // ------------------------------------------------------------------
     const mppTargetUrl = `${baseUrl}/api/mpp/account/${deployment.accounts.merchant}`;
-    console.log(`
-=== [Flow 1: Stellar MPP Charge] GET ${mppTargetUrl} ===`);
+    console.log(`\n=== [Flow 1: Stellar MPP Charge] GET ${mppTargetUrl} ===`);
 
     const probeMpp = await fetch(mppTargetUrl);
     console.log(`[MPP Step 1] Unpaid request -> HTTP ${probeMpp.status}`);
@@ -115,8 +113,7 @@ async function runLiveDemo() {
     // ------------------------------------------------------------------
     const targetTxHash = deployment.transactions.sacDeployTxHash;
     const x402TargetUrl = `${baseUrl}/api/x402/tx/${targetTxHash}`;
-    console.log(`
-=== [Flow 2: x402 ExactStellarScheme] GET ${x402TargetUrl} ===`);
+    console.log(`\n=== [Flow 2: x402 ExactStellarScheme] GET ${x402TargetUrl} ===`);
 
     const probeX402 = await fetch(x402TargetUrl);
     console.log(`[x402 Step 1] Unpaid request -> HTTP ${probeX402.status}`);
@@ -189,8 +186,7 @@ async function runLiveDemo() {
 
     const outPath = path.join(PROJECT_ROOT, "sample-receipts.json");
     fs.writeFileSync(outPath, JSON.stringify(receipts, null, 2), "utf8");
-    console.log(`
-[OrbitPay Demo Complete] Saved ${receipts.length} verified receipts to ${outPath}`);
+    console.log(`\n[Tollbooth 402 Demo Complete] Saved ${receipts.length} verified receipts to ${outPath}`);
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }
