@@ -1,6 +1,6 @@
 # AGENTS.md — Machine-Readable Guide for AI Agents & Judges
 
-OrbitPay exposes Stellar Testnet forensic endpoints gated by both **MPP** (`@stellar/mpp`) and **x402 v2** (`@x402/stellar`), plus a self-hosted fee-sponsoring x402 facilitator.
+Tollbooth 402 exposes Stellar Testnet forensic endpoints gated by both **MPP** (`@stellar/mpp`) and **x402 v2** (`@x402/stellar`), plus a self-hosted fee-sponsoring x402 facilitator.
 
 ## Discovery
 
