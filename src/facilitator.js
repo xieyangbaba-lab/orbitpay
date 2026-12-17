@@ -15,7 +15,7 @@ export function createOrbitFacilitator({
   onSettled,
 }) {
   if (!facilitatorSecret) {
-    throw new Error("facilitatorSecret is required to instantiate OrbitPay x402 Facilitator");
+    throw new Error("facilitatorSecret is required to instantiate Tollbooth 402 x402 Facilitator");
   }
 
   const signer = createEd25519Signer(facilitatorSecret, network);
