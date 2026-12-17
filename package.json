@@ -1,7 +1,7 @@
 {
-  "name": "orbitpay",
+  "name": "tollbooth-402",
   "version": "1.0.0",
-  "description": "Dual-protocol (MPP + x402) Stellar AI Agent Payment Gateway, Self-Hosted Facilitator, and Live Testnet Forensic Inspector built for Stellar Hacks: Full Orbit.",
+  "description": "Tollbooth 402 — Dual-protocol (MPP + x402) Stellar AI Agent Payment Gateway, Self-Hosted Facilitator, and Live Testnet Forensic Inspector built for Stellar Hacks: Full Orbit.",
   "type": "module",
   "main": "src/server.js",
   "scripts": {
