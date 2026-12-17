@@ -1,12 +1,12 @@
-# OrbitPay — Dual-Protocol (MPP + x402) Stellar Agent Payment Gateway
+# Tollbooth 402 — Dual-Protocol (MPP + x402) Stellar Agent Payment Gateway
 
 **Built for Stellar Hacks: Full Orbit** (`stellar:testnet` · Soroban SAC · `@stellar/mpp` + `@x402/stellar`).
 
-- **Live Web Explorer (GitHub Pages):** https://xieyangbaba-lab.github.io/orbitpay/
-- **GitHub Repository:** https://github.com/xieyangbaba-lab/orbitpay
+- **Live Web Explorer (GitHub Pages):** https://xieyangbaba-lab.github.io/tollbooth-402/
+- **GitHub Repository:** https://github.com/xieyangbaba-lab/tollbooth-402
 - **Demo Video:** https://x.com/sunxiaochuan31/status/2133187566967120248
 
-OrbitPay lets AI coding agents discover paid Stellar forensic APIs via `/.well-known/agent-payments.json` and automatically pay for them per request using **either** of Stellar's two official 2026 machine-payment protocols—without accounts, subscriptions, or third-party facilitator keys:
+Tollbooth 402 lets AI coding agents discover paid Stellar forensic APIs via `/.well-known/agent-payments.json` and automatically pay for them per request using **either** of Stellar's two official 2026 machine-payment protocols—without accounts, subscriptions, or third-party facilitator keys:
 
 1. **Stellar MPP (`@stellar/mpp@0.7.1` + `mppx@0.6.31`)** — HTTP `402` + `WWW-Authenticate: Payment` challenges settling Soroban SEP-41 `ORBIT` SAC transfers directly via pull-mode XDR verification.
 2. **x402 v2 (`@x402/stellar@2.34.0` + `@x402/express` + `@x402/fetch`)** — HTTP `402` + `PAYMENT-REQUIRED` challenges paired with a **self-hosted fee-sponsoring facilitator** (`/facilitator/supported`, `/verify`, `/settle`) and explicit client-side `SpendControls` per-transaction caps (`maxAmountPerPayment`).
@@ -40,7 +40,7 @@ Every contract ID and transaction hash below is real and publicly verifiable on 
    └── x402 Flow:  @x402/fetch + @x402/stellar + SpendControls (<= 0.1 ORBIT/call)
           │                                       │
           ▼ HTTP 402 WWW-Authenticate: Payment    ▼ HTTP 402 PAYMENT-REQUIRED
-  OrbitPay Express 5 Gateway (src/server.js)
+  Tollbooth 402 Express 5 Gateway (src/server.js)
    ├── GET /.well-known/agent-payments.json      (Machine discovery manifest)
    ├── GET /api/mpp/account/:address             (Horizon account & risk audit)
    ├── POST /api/mpp/budget                      (Charge vs Channel cost calculator)
@@ -58,7 +58,7 @@ Every contract ID and transaction hash below is real and publicly verifiable on 
 While integrating both official 2026 Stellar agent payment stacks (`@stellar/mpp@0.7.1` and `@x402/stellar@2.34.0`) in one Node service against live **Stellar Testnet (Protocol 29)**:
 
 1. `@stellar/stellar-sdk@15.1.0` (required by `@stellar/mpp@0.7.1` for `.v1()` XDR helpers) fails inside `rpc.Server.getLatestLedger()` with `XdrReaderError: unknown StellarValueType member for value 3` when Testnet `feePayer` mode queries Protocol 29 ledger headers, while `@stellar/stellar-sdk@17.5.0` (used internally by `@x402/stellar@2.34.0`) removes `.v1()` from `TransactionEnvelope`.
-2. **OrbitPay Solution:** Let npm resolve `@stellar/stellar-sdk@15.1.0` at root for `@stellar/mpp` and nested `@stellar/stellar-sdk@17.5.0` under `@x402/stellar`, running MPP cleanly in direct pull-mode (no `getLatestLedger()` call) while running x402 with `areFeesSponsored: true` via our self-hosted `ExactStellarScheme` facilitator. Both settle cleanly in the same Node process with zero dependency overrides or `node_modules` patches.
+2. **Tollbooth 402 Solution:** Let npm resolve `@stellar/stellar-sdk@15.1.0` at root for `@stellar/mpp` and nested `@stellar/stellar-sdk@17.5.0` under `@x402/stellar`, running MPP cleanly in direct pull-mode (no `getLatestLedger()` call) while running x402 with `areFeesSponsored: true` via our self-hosted `ExactStellarScheme` facilitator. Both settle cleanly in the same Node process with zero dependency overrides or `node_modules` patches.
 
 ---
 
