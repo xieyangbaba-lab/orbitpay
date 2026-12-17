@@ -34,7 +34,7 @@ export function loadLocalKeys(rootDir = PROJECT_ROOT) {
     mppSecretKey:
       process.env.MPP_SECRET_KEY ||
       fileKeys.mppSecretKey ||
-      "orbitpay-dev-hmac-secret-do-not-use-in-prod",
+      "tollbooth-402-dev-hmac-secret-do-not-use-in-prod",
   };
 }
 
